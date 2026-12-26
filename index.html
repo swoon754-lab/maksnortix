@@ -19,7 +19,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","name":"MaksNortix corporation","url":"https://maksnortix.bond/","email":"maksnortix@proton.me"},
 {"@type":"SoftwareApplication","name":"Nortix Talk","applicationCategory":"CommunicationApplication","operatingSystem":"Android","description":"Месенджер без номера телефону, з Tor і Mesh-зв'язком через Bluetooth та Wi-Fi Direct.","url":"https://maksnortix.bond/","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/swoon754-lab/nortix-talk","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}},
-{"@type":"SoftwareApplication","name":"Nortix Talk+","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Windows 7, Windows 10, Windows 11, Linux (Kali, Debian, Ubuntu, Arch)","softwareVersion":"3.0.24","description":"Зашифрований месенджер для Android, Windows і Linux з наскрізним шифруванням Double Ratchet та підключенням ПК через QR-код.","url":"https://maksnortix.bond/#talk-plus","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/swoon754-lab/nortix-talk-plus","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}},
+{"@type":"SoftwareApplication","name":"Nortix Talk+","applicationCategory":"CommunicationApplication","operatingSystem":"Android, Windows 7, Windows 8, Windows 10, Windows 11, Linux (Kali, Debian, Ubuntu, Mint, Arch, Manjaro, Fedora)","softwareVersion":"3.0.26","description":"Зашифрований месенджер для Android, Windows і Linux з наскрізним шифруванням Double Ratchet та підключенням ПК через QR-код.","url":"https://maksnortix.bond/#talk-plus","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/swoon754-lab/nortix-talk-plus","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}},
 {"@type":"SoftwareApplication","name":"Nortix Browser","applicationCategory":"BrowserApplication","operatingSystem":"Android, Windows 7, Windows 10, Windows 11, Linux (Debian, Ubuntu, Kali, Mint)","softwareVersion":"3.4.8","description":"Приватний браузер без телеметрії з розширеним захистом від стеження, 24 мовами, перекладачем сторінок, вбудованим менеджером завантажень та офлайн-сейфом паролів.","url":"https://maksnortix.bond/#browser","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}},
 {"@type":"SoftwareApplication","name":"Nortix Vault","applicationCategory":"SecurityApplication","operatingSystem":"Android, Windows 7, Windows 10, Windows 11, Linux (Debian, Ubuntu, Kali, Mint)","softwareVersion":"1.3.3","description":"100% офлайн менеджер паролів і 2FA автентифікатор без доступу до інтернету: AES-256-GCM + PBKDF2 310k, біометрія, автозаповнення, QR-сканер 2FA та офлайн-аудит 1M паролів.","url":"https://maksnortix.bond/#vault","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}
 ]}
@@ -205,6 +205,13 @@ section{padding:clamp(64px,9vw,120px) 0}
 .dl-card h4 span{font-size:.78rem;font-weight:750;background:var(--m);padding:3px 10px;border-radius:99px;border:1.5px solid #000}
 .dl-card p{font-size:.92rem;margin:0;color:#333}
 .dl-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1.5px dashed rgba(0,0,0,.2)}
+#talk-plus .dl-item .btn{width:100%;padding:10px 14px;text-align:center;font-size:.95rem;white-space:normal}
+#talk-plus .dl-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+#talk-plus .dl-card,#talk-plus .rv{min-width:0}
+#talk-plus .dl-card small{color:#555}
+#talk-plus .dl-card p{line-height:1.5}
+#talk-plus .gpg-box{overflow-wrap:anywhere}
+#talk-plus .dl-item .btn + .dl-sub{margin-top:4px}
 .dl-item:first-of-type{border-top:0;padding-top:0}
 .dl-sub{font-size:.8rem;color:#555;text-decoration:underline}
 .gpg-box{margin-top:20px;padding:16px 20px;border:2px dashed #000;border-radius:18px;font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
@@ -346,67 +353,78 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="proj" id="talk-plus" style="grid-template-columns:1fr">
       <div class="rv">
-        <span class="tag">Android · Windows 7 / 10 / 11 · Linux (Kali / Debian / Arch)</span>
+        <span class="tag">Android · Windows 7 / 8 / 10 / 11 · Linux</span>
         <h3 style="font-size:2.4rem;margin-bottom:14px">Nortix Talk+</h3>
-        <p>Месенджер із власним сервером в Україні для телефона й комп'ютера. Без номера телефону та SIM-карти: працює через сервер або без інтернету — по локальному Wi-Fi роутеру, Bluetooth і Wi-Fi Direct.</p>
+        <p>Месенджер для телефона й комп’ютера з наскрізним шифруванням повідомлень, файлів і дзвінків. Реєстрація без номера телефону. Спілкуйтеся через інтернет або в локальній мережі Wi-Fi.</p>
         <ul>
-          <li>Наскрізне шифрування повідомлень, файлів і дзвінків (Double Ratchet, P-256 ECDH, AES-256-GCM)</li>
-          <li><strong>Медіа та файли до 5 ГБ:</strong> потокове шифрування й передача блоками по 1 МБ без навантаження на пам'ять — через сервер і локально через Wi-Fi</li>
-          <li><strong>Секретні чати:</strong> ізольовані ключі на конкретні два пристрої, без синхронізації й бекапів, захист від скриншотів, візуальний ключ 8×8 і таймер самознищення</li>
-          <li><strong>Офлайн через Wi-Fi роутер:</strong> повноцінне листування, передача файлів до 5 ГБ та аудіо/відеодзвінки навіть без підключеного кабелю провайдера</li>
-          <li><strong>Швидкі HD-дзвінки та 75-значний код шифрування:</strong> миттєве з'єднання, чіткий звук 96 кбіт/с та перевірка шифрування на обох пристроях</li>
-          <li><strong>Усі 6 офіційних мов ООН + українська:</strong> Українська, English, Español, Français, 中文, العربية, Русский (на Android, Windows і Linux)</li>
-          <li><strong>Захист даних:</strong> ключ шифрування зберігається в AndroidKeyStore/StrongBox із fail-closed, локальні медіа кодуються, експорт на знімні носії заблоковано</li>
-          <li><strong>Активні сеанси:</strong> список усіх пристроїв без збору геолокації, завершення окремого сеансу чи всіх інших, підтвердження нових входів — на Android і в Linux-порті</li>
-          <li>Клієнти для Windows 7/8/10/11 і Linux (.deb, .pkg.tar.zst) з підписом офіційним GPG-ключем</li>
+          <li><strong>Пересилання.</strong> Позначте кілька чатів синіми галочками або виберіть усіх одержувачів зі списку. Можна надсилати відео на 150 МБ.</li>
+          <li><strong>Нові контакти.</strong> Зчитайте QR-код камерою чи зі знімка екрана. Щоб знайти одне одного в одній мережі Wi-Fi, увімкніть видимість на основному пристрої.</li>
+          <li><strong>Мелодії.</strong> Відкрийте «Налаштування» → «Зовнішній вигляд» і виберіть для кожного контакту окремі звуки дзвінків і повідомлень.</li>
+          <li><strong>Приватність.</strong> Увімкніть блокування за PIN-кодом і приховування вмісту у фоні. Для перевірки дзвінка порівняйте 75-символьний код зі співрозмовником. Режим «лише ретранслятор» потребує налаштованого сервера TURN.</li>
+          <li><strong>Резервні копії.</strong> Збережіть зашифровану історію чатів, груп і каналів на Google Диску. Android і ПК використовують окремі формати. Секретні чати, одноразові повідомлення та медіафайли до копії історії не входять.</li>
         </ul>
 
         <div class="dl-grid">
           <div class="dl-card">
-            <h4>Android <span>v2.2.945</span></h4>
-            <p>Встановлення через F-Droid (з автоматичними оновленнями) або прямий APK-файл для смартфона. Оновлення безпеки: ключ даних fail-closed у AndroidKeyStore/StrongBox.</p>
+            <h4>Android <span>v2.2.946</span></h4>
+            <p>Для Android 8 і новіших версій. Виберіть GMS для резервних копій на Google Диску або FOSS для роботи без сервісів Google Play.</p>
             <div class="dl-item">
-              <a class="btn" href="https://fdroid.link/#https://maksnortix.bond/talkplus/repo?fingerprint=B1EC3F7119BA104D9A303318591279EAD1E817FCE35F92BB5E597AABA13E0A74">Додати Nortix Talk+ в F-Droid</a>
-              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.945/NortixTalkPlus-2.2.945-gms.apk" download>Завантажити Nortix Talk+ APK</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.945/NortixTalkPlus-2.2.945-gms.apk.asc" download>GPG .asc</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.945/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/NortixTalkPlus-2.2.946-gms.apk" download>Завантажити APK · GMS</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/NortixTalkPlus-2.2.946-gms.apk.asc" aria-label="Підпис GPG для Завантажити APK · GMS" download>GPG .asc</a>
+            </div>
+            <div class="dl-item">
+              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/NortixTalkPlus-2.2.946-foss.apk" download>Завантажити APK · FOSS</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/NortixTalkPlus-2.2.946-foss.apk.asc" aria-label="Підпис GPG для Завантажити APK · FOSS" download>GPG .asc</a>
+            </div>
+            <div class="dl-item">
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v2.2.946/SHA256SUMS.txt.asc" download>SHA256SUMS.txt.asc</a>
               <a class="dl-sub" href="https://github.com/swoon754-lab/nortix-talk-plus">Вихідний код</a>
             </div>
-          </div>
-
-          <div class="dl-card">
-            <h4>Windows <span>v3.0.24</span></h4>
-            <p>Інсталятор (.exe) без потреби в правах адміністратора. Окрема збірка для Windows 7 / 8 (32 та 64 біт).</p>
             <div class="dl-item">
-              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/NortixTalkPlus-3.0.24-Windows-10-11-x64.exe" download>Завантажити Nortix Talk+ (.exe) — Windows 10 / 11</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/NortixTalkPlus-3.0.24-Windows-10-11-x64.exe.asc" download>GPG .asc</a>
-            </div>
-            <div class="dl-item">
-              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/NortixTalkPlus-3.0.24-Windows-7-x86-x64.exe" download>Завантажити Nortix Talk+ (.exe) — Windows 7 / 8 (32+64 bit)</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/NortixTalkPlus-3.0.24-Windows-7-x86-x64.exe.asc" download>GPG .asc</a>
+              <a class="dl-sub" href="https://fdroid.link/#https://maksnortix.bond/talkplus/repo?fingerprint=B1EC3F7119BA104D9A303318591279EAD1E817FCE35F92BB5E597AABA13E0A74">Додати Nortix Talk+ в F-Droid</a>
+              <small>Версія в репозиторії F-Droid може відрізнятися.</small>
             </div>
           </div>
 
           <div class="dl-card">
-            <h4>Linux <span>v3.0.24</span></h4>
-            <p>Рідні пакети для Kali Linux, Debian, Ubuntu, Linux Mint (.deb) та Arch Linux, Manjaro (.pkg.tar.zst).</p>
+            <h4>Windows <span>v3.0.26</span></h4>
+            <p>Закрийте програму перед оновленням. Інсталятор автоматично вибере 32- або 64-бітну версію. Права адміністратора не потрібні.</p>
             <div class="dl-item">
-              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/nortix-talk_3.0.24_amd64.deb" download>Завантажити Nortix Talk+ (.deb) — Kali / Debian / Ubuntu</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/nortix-talk_3.0.24_amd64.deb.asc" download>GPG .asc</a>
+              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/NortixTalkPlus-3.0.26-Windows-10-11-x86-x64.exe" download>Windows 10 / 11 · EXE</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/NortixTalkPlus-3.0.26-Windows-10-11-x86-x64.exe.asc" aria-label="Підпис GPG для Windows 10 / 11 · EXE" download>GPG .asc</a>
             </div>
             <div class="dl-item">
-              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.11/nortix-talk-plus-3.0.11-1-x86_64.pkg.tar.zst" download>Завантажити Nortix Talk+ (.pkg.tar.zst) — Arch / Manjaro</a>
-              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.11/nortix-talk-plus-3.0.11-1-x86_64.pkg.tar.zst.asc" download>GPG .asc</a>
+              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/NortixTalkPlus-3.0.26-Windows-7-8-x86-x64.exe" download>Windows 7 / 8 · EXE</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/NortixTalkPlus-3.0.26-Windows-7-8-x86-x64.exe.asc" aria-label="Підпис GPG для Windows 7 / 8 · EXE" download>GPG .asc</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <h4>Linux <span>v3.0.26</span></h4>
+            <p>Виберіть пакет для свого дистрибутива. Усі три збірки призначені для 64-бітних процесорів x86_64.</p>
+            <div class="dl-item">
+              <a class="btn g" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk_3.0.26_amd64.deb" download>Debian / Ubuntu / Mint / Kali · DEB</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk_3.0.26_amd64.deb.asc" aria-label="Підпис GPG для Debian / Ubuntu / Mint / Kali · DEB" download>GPG .asc</a>
+            </div>
+            <div class="dl-item">
+              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk-plus-3.0.26-1-x86_64.pkg.tar.zst" download>Arch / Manjaro · PKG.TAR.ZST</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk-plus-3.0.26-1-x86_64.pkg.tar.zst.asc" aria-label="Підпис GPG для Arch / Manjaro · PKG.TAR.ZST" download>GPG .asc</a>
+            </div>
+            <div class="dl-item">
+              <a class="btn" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk-plus-3.0.26-1.x86_64.rpm" download>Fedora · RPM</a>
+              <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/nortix-talk-plus-3.0.26-1.x86_64.rpm.asc" aria-label="Підпис GPG для Fedora · RPM" download>GPG .asc</a>
             </div>
           </div>
         </div>
+        <p style="margin-top:20px">На ПК для резервних копій виберіть папку, яку синхронізує Google Drive, або вкажіть файл JSON для входу через Google OAuth (Desktop app). Збережіть пароль копії для відновлення історії.</p>
 
         <div class="gpg-box">
           <div>🔐 Відбиток GPG-ключа: <code>26D4 6EAF 7FB2 E5CC 36E1 5663 D9BE 8802 DF9D EF1C</code></div>
           <div style="display:flex;gap:14px;flex-wrap:wrap">
             <a class="dl-sub" href="/nortix-signing-key.asc" download>Публічний ключ (.asc)</a>
-            <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/SHA256SUMS.txt" download>SHA256SUMS.txt</a>
-            <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.24/SHA256SUMS.txt.asc" download>SHA256SUMS.txt.asc</a>
+            <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/SHA256SUMS.txt" download>Windows і Linux · SHA256SUMS.txt</a>
+            <a class="dl-sub" href="https://github.com/swoon754-lab/maksnortix/releases/download/v3.0.26/SHA256SUMS.txt.asc" download>SHA256SUMS.txt.asc</a>
             <a class="dl-sub" href="/privacy.html">Політика конфіденційності</a>
           </div>
         </div>
